@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - name: Install
-        run: pip install -q pandas numpy requests websocket-client git+https://github.com/rongardF/tvdatafeed.git
+        run: pip install -q pandas numpy requests websocket-client ./vendor/tvdatafeed websocket-client
       - name: Refresh live softs contracts (TradingView)
         continue-on-error: true      # keep yesterday's prices if TradingView is unavailable
         run: python scripts/softs_prices.py
