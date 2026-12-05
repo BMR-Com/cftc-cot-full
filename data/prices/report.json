@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05 02:53 UTC",
+ "fetched_at": "2026-12-05 03:07 UTC",
  "source": "Yahoo Finance via yfinance (front-month continuous)",
  "markets": {
   "CO": {
@@ -40,9 +40,9 @@
   },
   "S": {
    "yahoo": "ZS=F",
-   "rows_fetched": 22,
-   "last": "2026-12-04",
-   "status": "ok"
+   "rows_fetched": 0,
+   "last": null,
+   "status": "no data"
   },
   "SM": {
    "yahoo": "ZM=F",
@@ -134,17 +134,17 @@
   "CO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 91.44,
+   "p_front": 91.63,
    "p_deferred": 75.38,
-   "carry_ann": 0.1931,
+   "carry_ann": 0.1952,
    "date": "2026-12-04"
   },
   "NG": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.107,
-   "p_deferred": 3.965,
-   "carry_ann": -0.2438,
+   "p_front": 3.132,
+   "p_deferred": 3.98,
+   "carry_ann": -0.2396,
    "date": "2026-12-04"
   },
   "CL": {
@@ -158,73 +158,73 @@
   "HO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.4314,
-   "p_deferred": 2.8985,
-   "carry_ann": 0.1688,
+   "p_front": 3.44,
+   "p_deferred": 2.9174,
+   "carry_ann": 0.1648,
    "date": "2026-12-04"
   },
   "XB": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 2.4619,
-   "p_deferred": 2.2337,
-   "carry_ann": 0.0973,
+   "p_front": 2.4667,
+   "p_deferred": 2.1923,
+   "carry_ann": 0.1179,
    "date": "2026-12-04"
   },
   "C": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 460.0,
-   "p_deferred": 502.0,
-   "carry_ann": -0.0874,
+   "p_front": 460.25,
+   "p_deferred": 502.25,
+   "carry_ann": -0.0873,
    "date": "2026-12-04"
   },
   "S": {
    "front": "F27",
    "deferred": "F28",
    "p_front": 1258.0,
-   "p_deferred": 1208.75,
-   "carry_ann": 0.0399,
+   "p_deferred": 1209.0,
+   "carry_ann": 0.0397,
    "date": "2026-12-04"
   },
   "SM": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 349.8,
-   "p_deferred": 347.3,
-   "carry_ann": 0.0072,
+   "p_front": 350.1,
+   "p_deferred": 347.4,
+   "carry_ann": 0.0077,
    "date": "2026-12-04"
   },
   "BO": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 59.27,
-   "p_deferred": 59.94,
-   "carry_ann": -0.0112,
+   "p_front": 59.38,
+   "p_deferred": 59.96,
+   "carry_ann": -0.0097,
    "date": "2026-12-04"
   },
   "W": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 583.0,
-   "p_deferred": 649.5,
-   "carry_ann": -0.108,
+   "p_front": 584.5,
+   "p_deferred": 650.5,
+   "carry_ann": -0.107,
    "date": "2026-12-04"
   },
   "KW": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 625.25,
-   "p_deferred": 681.0,
-   "carry_ann": -0.0854,
+   "p_front": 627.0,
+   "p_deferred": 680.75,
+   "carry_ann": -0.0822,
    "date": "2026-12-04"
   },
   "HG": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 5.6765,
-   "p_deferred": 5.9635,
-   "carry_ann": -0.0493,
+   "p_front": 5.6555,
+   "p_deferred": 5.9905,
+   "carry_ann": -0.0575,
    "date": "2026-12-04"
   },
   "ALI": {
@@ -236,17 +236,17 @@
   "GC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3820.1001,
-   "p_deferred": 3870.0,
-   "carry_ann": -0.013,
+   "p_front": 3783.3,
+   "p_deferred": 3982.7,
+   "carry_ann": -0.0514,
    "date": "2026-12-04"
   },
   "SI": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 46.5,
+   "p_front": 46.123,
    "p_deferred": 48.555,
-   "carry_ann": -0.0432,
+   "carry_ann": -0.0514,
    "date": "2026-12-04"
   },
   "SB": {
@@ -284,17 +284,17 @@
   "LC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 221.45,
-   "p_deferred": 213.625,
-   "carry_ann": 0.036,
+   "p_front": 221.175,
+   "p_deferred": 213.375,
+   "carry_ann": 0.0359,
    "date": "2026-12-04"
   },
   "LH": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 59.775,
-   "p_deferred": 73.25,
-   "carry_ann": -0.2033,
+   "p_front": 59.65,
+   "p_deferred": 73.875,
+   "carry_ann": -0.2139,
    "date": "2026-12-04"
   }
  },
@@ -307,7 +307,7 @@
   "risk_off": false
  },
  "summary": {
-  "markets_ok": 21,
+  "markets_ok": 20,
   "markets_total": 21,
   "carry_ok": 20
  }
