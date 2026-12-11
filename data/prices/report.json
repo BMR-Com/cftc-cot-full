@@ -1,132 +1,132 @@
 {
- "fetched_at": "2026-12-08 03:16 UTC",
+ "fetched_at": "2026-12-11 20:35 UTC",
  "source": "Yahoo Finance via yfinance (front-month continuous)",
  "markets": {
   "CO": {
    "yahoo": "BZ=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "NG": {
    "yahoo": "NG=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "CL": {
    "yahoo": "CL=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "HO": {
    "yahoo": "HO=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "XB": {
    "yahoo": "RB=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "C": {
    "yahoo": "ZC=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "S": {
    "yahoo": "ZS=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "SM": {
    "yahoo": "ZM=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "BO": {
    "yahoo": "ZL=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "W": {
    "yahoo": "ZW=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "KW": {
    "yahoo": "KE=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "HG": {
    "yahoo": "HG=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "ALI": {
    "yahoo": "ALI=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok",
    "note": "price series is COMEX aluminum; COT is the Midwest Premium contract"
   },
   "GC": {
    "yahoo": "GC=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "SI": {
    "yahoo": "SI=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "SB": {
    "yahoo": "SB=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "KC": {
    "yahoo": "KC=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "CC": {
    "yahoo": "CC=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "CT": {
    "yahoo": "CT=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "LC": {
    "yahoo": "LE=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   },
   "LH": {
    "yahoo": "HE=F",
-   "rows_fetched": 23,
-   "last": "2026-12-07",
+   "rows_fetched": 24,
+   "last": "2026-12-11",
    "status": "ok"
   }
  },
@@ -134,98 +134,98 @@
   "CO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 89.62,
-   "p_deferred": 75.42,
-   "carry_ann": 0.1725,
-   "date": "2026-12-07"
+   "p_front": 84.32,
+   "p_deferred": 76.09,
+   "carry_ann": 0.1027,
+   "date": "2026-12-11"
   },
   "NG": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.082,
-   "p_deferred": 3.959,
-   "carry_ann": -0.2504,
-   "date": "2026-12-07"
+   "p_front": 3.435,
+   "p_deferred": 4.107,
+   "carry_ann": -0.1787,
+   "date": "2026-12-11"
   },
   "CL": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 80.31,
-   "p_deferred": 70.44,
-   "carry_ann": 0.1311,
-   "date": "2026-12-07"
+   "p_front": 76.14,
+   "p_deferred": 68.49,
+   "carry_ann": 0.1059,
+   "date": "2026-12-11"
   },
   "HO": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3.3365,
-   "p_deferred": 2.89,
-   "carry_ann": 0.1437,
-   "date": "2026-12-07"
+   "p_front": 3.1938,
+   "p_deferred": 2.9078,
+   "carry_ann": 0.0938,
+   "date": "2026-12-11"
   },
   "XB": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 2.4323,
-   "p_deferred": 2.1671,
-   "carry_ann": 0.1154,
-   "date": "2026-12-07"
+   "p_front": 2.344,
+   "p_deferred": 2.1731,
+   "carry_ann": 0.0757,
+   "date": "2026-12-11"
   },
   "C": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 458.0,
-   "p_deferred": 500.75,
-   "carry_ann": -0.0892,
-   "date": "2026-12-07"
+   "p_front": 444.5,
+   "p_deferred": 490.25,
+   "carry_ann": -0.098,
+   "date": "2026-12-11"
   },
   "S": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 1258.0,
-   "p_deferred": 1206.5,
-   "carry_ann": 0.0418,
-   "date": "2026-12-07"
+   "p_front": 1264.75,
+   "p_deferred": 1207.5,
+   "carry_ann": 0.0463,
+   "date": "2026-12-11"
   },
   "SM": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 353.0,
-   "p_deferred": 348.6,
-   "carry_ann": 0.0125,
-   "date": "2026-12-07"
+   "p_front": 343.3,
+   "p_deferred": 339.4,
+   "carry_ann": 0.0114,
+   "date": "2026-12-11"
   },
   "BO": {
    "front": "F27",
    "deferred": "F28",
-   "p_front": 57.47,
-   "p_deferred": 58.13,
-   "carry_ann": -0.0114,
-   "date": "2026-12-07"
+   "p_front": 56.7,
+   "p_deferred": 57.6,
+   "carry_ann": -0.0157,
+   "date": "2026-12-11"
   },
   "W": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 583.0,
-   "p_deferred": 647.25,
-   "carry_ann": -0.1045,
-   "date": "2026-12-07"
+   "p_front": 560.0,
+   "p_deferred": 628.0,
+   "carry_ann": -0.1146,
+   "date": "2026-12-11"
   },
   "KW": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 633.5,
-   "p_deferred": 676.75,
-   "carry_ann": -0.066,
-   "date": "2026-12-07"
+   "p_front": 605.75,
+   "p_deferred": 656.25,
+   "carry_ann": -0.0801,
+   "date": "2026-12-11"
   },
   "HG": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 5.641,
-   "p_deferred": 5.9555,
-   "carry_ann": -0.0543,
-   "date": "2026-12-07"
+   "p_front": 5.476,
+   "p_deferred": 5.8245,
+   "carry_ann": -0.0617,
+   "date": "2026-12-11"
   },
   "ALI": {
    "front": "F27",
@@ -236,74 +236,74 @@
   "GC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 3805.3,
-   "p_deferred": 3986.5,
-   "carry_ann": -0.0465,
-   "date": "2026-12-07"
+   "p_front": 3744.0,
+   "p_deferred": 3944.2,
+   "carry_ann": -0.0521,
+   "date": "2026-12-11"
   },
   "SI": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 45.985,
-   "p_deferred": 47.18,
-   "carry_ann": -0.0257,
-   "date": "2026-12-07"
+   "p_front": 43.7,
+   "p_deferred": 46.215,
+   "carry_ann": -0.056,
+   "date": "2026-12-11"
   },
   "SB": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 17.6,
-   "p_deferred": 17.34,
-   "carry_ann": 0.0149,
-   "date": "2026-12-07"
+   "p_front": 17.53,
+   "p_deferred": 17.29,
+   "carry_ann": 0.0138,
+   "date": "2026-12-11"
   },
   "KC": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 267.8,
-   "p_deferred": 243.5,
-   "carry_ann": 0.0951,
-   "date": "2026-12-07"
+   "p_front": 269.5,
+   "p_deferred": 241.4,
+   "carry_ann": 0.1101,
+   "date": "2026-12-11"
   },
   "CC": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 5567.0,
-   "p_deferred": 5570.0,
-   "carry_ann": -0.0005,
-   "date": "2026-12-07"
+   "p_front": 5151.0,
+   "p_deferred": 5193.0,
+   "carry_ann": -0.0081,
+   "date": "2026-12-11"
   },
   "CT": {
    "front": "H27",
    "deferred": "H28",
-   "p_front": 89.5,
-   "p_deferred": 79.79,
-   "carry_ann": 0.1148,
-   "date": "2026-12-07"
+   "p_front": 92.23,
+   "p_deferred": 80.5,
+   "carry_ann": 0.136,
+   "date": "2026-12-11"
   },
   "LC": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 222.025,
-   "p_deferred": 214.25,
-   "carry_ann": 0.0356,
-   "date": "2026-12-07"
+   "p_front": 219.2,
+   "p_deferred": 210.675,
+   "carry_ann": 0.0397,
+   "date": "2026-12-11"
   },
   "LH": {
    "front": "G27",
    "deferred": "G28",
-   "p_front": 59.2,
-   "p_deferred": 73.825,
-   "carry_ann": -0.2208,
-   "date": "2026-12-07"
+   "p_front": 61.5,
+   "p_deferred": 75.45,
+   "carry_ann": -0.2044,
+   "date": "2026-12-11"
   }
  },
  "regime": {
-  "spx": 7222.54,
-  "spx_200d": 7368.83,
+  "spx": 7072.64,
+  "spx_200d": 7374.08,
   "spx_above_200d": false,
-  "vix": 23.26,
-  "date": "2026-12-07",
+  "vix": 23.88,
+  "date": "2026-12-11",
   "risk_off": false
  },
  "summary": {
