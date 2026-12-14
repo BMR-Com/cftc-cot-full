@@ -1,16 +1,19 @@
-name: Weekly COT Data Update
+name: COT Data Update
 
 on:
   schedule:
-    # CFTC publishes Fri 3:30 PM ET (19:30 UTC summer / 20:30 UTC winter).
-    # Run after release in both seasons, then retry for late/holiday-delayed reports.
-    - cron: '41 19 * * 5'   # Fri 3:41 PM EDT, just after the 3:30 PM ET release (GitHub often starts scheduled runs late, so several tries)
-    - cron: '50 20 * * 5'   # Fri 3:50 PM ET (winter) / 4:50 PM ET (summer)
-    - cron: '13 21 * * 5'
-    - cron: '47 21 * * 5'
-    - cron: '30 23 * * 5'   # Fri evening retry
-    - cron: '0 14 * * 6'    # Sat morning retry
-    - cron: '0 14 * * 1'    # Mon retry (holiday weeks publish Monday)
+    # CFTC publishes at 3:30 PM ET (19:30 UTC summer / 20:30 UTC winter). From 16 Dec 2026 twice a week:
+    # Wednesday (Monday positions) and Friday (Wednesday positions); holidays move a release to the next business
+    # day (Thursday or Monday). Several tries because GitHub often starts scheduled runs late.
+    # Calendar: scripts/cot_schedule.py. Runs on non-release days find nothing new and commit nothing.
+    - cron: '41 19 * * 3,5'   # Wed/Fri 3:41 PM EDT, just after the release
+    - cron: '50 20 * * 3,5'   # 3:50 PM ET (winter) / 4:50 PM ET (summer)
+    - cron: '13 21 * * 3,5'
+    - cron: '47 21 * * 3,5'
+    - cron: '30 23 * * 3,5'   # evening retry
+    - cron: '0 14 * * 4,6'    # next-morning retry (Thu, Sat)
+    - cron: '50 20 * * 1,4'   # holiday-delayed releases (Fri -> Mon, Wed -> Thu)
+    - cron: '0 14 * * 2'      # Tue morning retry after a Monday release
   workflow_dispatch:
     inputs:
       full_rebuild:
@@ -71,7 +74,7 @@ jobs:
           python scripts/fetch_cot_data.py
         env:
           PYTHONUNBUFFERED: '1'
-          # Manual runs skip the "is this week's report out yet?" check
+          # Manual runs skip the "is the latest scheduled report out yet?" check
           SKIP_FRESH_CHECK: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
 
       - name: Verify outputs exist
@@ -88,7 +91,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/bcom_cot_master.csv data/latest_summary.json data/cotton_cot.csv data/web data/prices data/cit_master.csv
+          git add data/bcom_cot_master.csv data/cot_reports_semiweekly.csv data/latest_summary.json data/cotton_cot.csv data/web data/prices data/cit_master.csv
           if git diff --staged --quiet; then
             echo "No changes detected — CFTC may not have released new data yet."
           else
@@ -107,5 +110,6 @@ jobs:
             data/bcom_cot_master.csv
             data/latest_summary.json
             data/cit_master.csv
+            data/cot_reports_semiweekly.csv
             data/web
           retention-days: 90

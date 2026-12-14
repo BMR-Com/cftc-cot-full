@@ -521,7 +521,7 @@ def build(df, bcom_meta=None):
             note = ((prep.get("markets") or {}).get(ticker) or {}).get("note")
             if snap["px"] and note:
                 snap["px"]["note"] = note
-            # weekly close aligned to each COT report date (last close on/before Tuesday)
+            # close aligned to each COT positions date (last close on/before it; Tuesday until Dec 2026, then Mon/Wed)
             cs = back_adjust(pg["close"].dropna(), ticker)[0]
             idx = cs.index.searchsorted(pd.to_datetime(all_dates), side="right") - 1
             ser["px"] = [(_num(cs.iloc[i], 4) if i >= 0 and (pd.to_datetime(d) - cs.index[i]).days <= 7 else None)

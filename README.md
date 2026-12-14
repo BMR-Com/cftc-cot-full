@@ -4,7 +4,7 @@
 
 🔗 **Live dashboard:** https://bmr-com.github.io/cftc-cot-full/
 
-The question it answers each week: *where are speculators and commercials positioned in each market relative to their own history, what changed this week, and does price agree?* It turns the raw CFTC report into a written desk brief, a positioning monitor and rules-based trade ideas. It updates itself every Friday after the CFTC release, with no manual steps.
+The question it answers each week: *where are speculators and commercials positioned in each market relative to their own history, what changed this week, and does price agree?* It turns the raw CFTC report into a written desk brief, a positioning monitor and rules-based trade ideas. It updates itself after every CFTC release — twice a week from 16 December 2026 (Wednesday: Monday positions; Friday: Wednesday positions) — with no manual steps. History stays one reading per week (the newest report of each week), so weekly changes and percentile windows remain comparable with the record back to 2006; every individual report is also kept in `data/cot_reports_semiweekly.csv`.
 
 ![Softs focus](docs/softs.png)
 

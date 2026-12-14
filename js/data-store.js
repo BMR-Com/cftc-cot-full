@@ -129,16 +129,23 @@ var COTStore = (function () {
   }
 
   /* ---------- freshness: is a newer CFTC report out than our data? ---------- */
-  /* CFTC publishes Tuesday's positions on Friday 3:30pm ET (holiday weeks shift). */
+  /* CFTC release times (3:30pm ET). Weekly until 11 Dec 2026 (Friday release, Tuesday positions); from
+     16 Dec 2026 twice weekly: Wednesday release = Monday positions, Friday release = Wednesday positions.
+     Holiday-delayed releases (next business day) are caught by the live CFTC check below. */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function expectedReportDate(now) {
     now = now || new Date();
     var et = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
-    var d = new Date(et); var dow = d.getDay();
-    var sinceFri = (dow - 5 + 7) % 7;
-    var fri = new Date(d); fri.setDate(d.getDate() - sinceFri);
-    if (sinceFri === 0 && (et.getHours() * 60 + et.getMinutes()) < 15 * 60 + 45) fri.setDate(fri.getDate() - 7);
-    var tue = new Date(fri); tue.setDate(fri.getDate() - 3);
-    return tue.getFullYear() + '-' + String(tue.getMonth() + 1).padStart(2, '0') + '-' + String(tue.getDate()).padStart(2, '0');
+    var mins = et.getHours() * 60 + et.getMinutes();
+    for (var back = 0; back < 14; back++) {
+      var d = new Date(et.getFullYear(), et.getMonth(), et.getDate() - back);
+      var dow = d.getDay(), semi = iso(d) >= '2026-12-16';
+      var rel = semi ? (dow === 3 || dow === 5) : dow === 5;
+      if (!rel || (back === 0 && mins < 15 * 60 + 45)) continue;
+      var a = new Date(d); a.setDate(d.getDate() - (semi ? 2 : 3));   /* Wed->Mon, Fri->Wed; weekly: Fri->Tue */
+      return iso(a);
+    }
+    return null;
   }
   function liveLatestDate() {
     var url = EP.combined + "?$select=max(report_date_as_yyyy_mm_dd) as d&$where=cftc_contract_market_code='033661'";
@@ -173,12 +180,12 @@ function renderDataStatus() {
     var h = '<span class="ds-dot ds-ok"></span>CFTC positions as of <b>' + fmtDate(m.report_date) + '</b>' +
       '<span class="ds-sep">·</span>pre-computed ' + m.generated;
     if (m.report_date < exp) h = h.replace('ds-ok', 'ds-warn') + '<span class="ds-sep">·</span><span class="ds-warn-txt">checking CFTC for the ' + fmtDate(exp) + ' report…</span>';
-    if (stale.length) h += '<span class="ds-sep">·</span><span title="These markets have no CFTC report in the data for 3+ weeks, so they are left out of Summary and Scatter. WTI / Nat Gas / Brent were renamed by the CFTC in 2022 and are backfilled by the next Weekly COT Data Update run; COMEX Aluminum is no longer published by the CFTC.">⚠ no recent CFTC data: ' + stale.join(', ') + '</span>';
+    if (stale.length) h += '<span class="ds-sep">·</span><span title="These markets have no CFTC report in the data for 3+ weeks, so they are left out of Summary and Scatter. WTI / Nat Gas / Brent were renamed by the CFTC in 2022 and are backfilled by the next COT Data Update run; COMEX Aluminum is no longer published by the CFTC.">⚠ no recent CFTC data: ' + stale.join(', ') + '</span>';
     el.innerHTML = h; el.style.display = 'flex';
     if (m.report_date < exp) {
       COTStore.liveLatestDate().then(function (live) {
         var t = el.querySelector('.ds-warn-txt'); if (!t) return;
-        if (live && live > m.report_date) t.innerHTML = 'CFTC has published the <b>' + fmtDate(live) + '</b> report — the weekly job will pick it up (or run <i>Weekly COT Data Update</i> manually).';
+        if (live && live > m.report_date) t.innerHTML = 'CFTC has published the <b>' + fmtDate(live) + '</b> report — the scheduled job will pick it up (or run <i>COT Data Update</i> manually).';
         else t.textContent = 'latest available (CFTC report for ' + fmtDate(exp) + ' not out yet / holiday delay).';
       }).catch(function () { var t = el.querySelector('.ds-warn-txt'); if (t) t.textContent = 'could not reach CFTC to check for a newer report.'; });
     }

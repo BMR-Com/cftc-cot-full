@@ -26,6 +26,7 @@ from dateutil import tz
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import web_data  # noqa: E402
+import cot_schedule  # noqa: E402
 
 # ── Paths ──────────────────────────────────────────────────────────────────
 SCRIPT_DIR  = Path(__file__).parent
@@ -34,6 +35,9 @@ DATA_DIR    = ROOT_DIR / "data"
 CSV_PATH    = DATA_DIR / "bcom_cot_master.csv"
 COTTON_PATH = DATA_DIR / "cotton_cot.csv"
 JSON_PATH   = DATA_DIR / "latest_summary.json"
+# Every report (twice weekly from Dec 2026: Monday and Wednesday positions). The master keeps one reading per week
+# (the newest report of each Monday-Sunday week) so 20 years of weekly windows stay comparable.
+SEMI_PATH   = DATA_DIR / "cot_reports_semiweekly.csv"
 DATA_DIR.mkdir(exist_ok=True)
 
 # ── CFTC Socrata API ───────────────────────────────────────────────────────
@@ -179,11 +183,9 @@ def si(val):
         return 0
 
 def get_expected_report_date():
-    """Calculate the expected Tuesday report date for current week."""
-    today = datetime.now(ET)
-    days_since_tuesday = (today.weekday() - 1) % 7
-    tuesday = today - timedelta(days=days_since_tuesday)
-    return tuesday.strftime("%Y-%m-%d")
+    """Positions date of the latest CFTC release that is due by now (weekly Tuesday data until 11 Dec 2026; from
+    16 Dec 2026 twice weekly: Wednesday release = Monday positions, Friday release = Wednesday positions)."""
+    return cot_schedule.expected_asof(datetime.now(ET))
 
 def validate_fresh_data(df, expected_date=None):
     """Validate that fetched data contains the expected report date."""
@@ -198,7 +200,7 @@ def validate_fresh_data(df, expected_date=None):
             expected_dt = pd.to_datetime(expected_date)
             days_diff = (expected_dt - latest_dt).days
             
-            if days_diff > 7:
+            if days_diff > 0:
                 return False, latest_date, f"Data stale: latest is {latest_date}, expected {expected_date}"
             else:
                 return True, latest_date, f"Using data from {latest_date} (expected {expected_date}, diff: {days_diff} days)"
@@ -373,8 +375,9 @@ def extremes(series, dates, windows=(260, 520)):
     return result
 
 # ── Build summary JSON ─────────────────────────────────────────────────────
-def build_summary(df):
-    """Build compact summary dict."""
+def build_summary(df, every=None):
+    """Build compact summary dict. `df` holds one reading per week; `every` holds every report (twice weekly from
+    Dec 2026) and gives the change since the previous report."""
     now = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     latest_date = df["date"].max()
 
@@ -384,6 +387,8 @@ def build_summary(df):
         "data_from":     df["date"].min(),
         "total_records": len(df),
         "description":   "BCOM COT Data — CFTC Disaggregated Futures & Options Combined.",
+        "cadence":       "twice weekly from 16 Dec 2026: Wednesday release = Monday positions, Friday release = Wednesday positions; weekly changes compare with the newest report of the prior week",
+        "next_release":  str(cot_schedule.next_release() or ""),
         "commodities": []
     }
 
@@ -408,11 +413,19 @@ def build_summary(df):
 
             latest = ctd.iloc[-1]
             prev   = ctd.iloc[-2] if len(ctd) > 1 else latest
+            prev_rpt = None
+            if every is not None:
+                ev = every[(every["commodity"] == comm_name) & (every["crop_type"] == ct)
+                           & (every["date"] < latest["date"])].sort_values("date")
+                if len(ev):
+                    prev_rpt = ev.iloc[-1]
 
             variant = {
                 "crop_type":    ct,
                 "date":         str(latest["date"])[:10],
                 "open_interest": int(latest.get("open_interest", 0)),
+                "prev_week_date": str(prev["date"])[:10],
+                "prev_report_date": str(prev_rpt["date"])[:10] if prev_rpt is not None else str(prev["date"])[:10],
                 "categories":   {}
             }
 
@@ -476,6 +489,9 @@ def build_summary(df):
                     "wk_chg_net":       chg_net,
                     "wk_chg_long":      chg_long,
                     "wk_chg_short":     chg_shrt,
+                    "rpt_chg_net":      (net - int(prev_rpt.get(f"{cat}_net", net))) if prev_rpt is not None else chg_net,
+                    "rpt_chg_long":     (lng - int(prev_rpt.get(f"{cat}_long", lng))) if prev_rpt is not None else chg_long,
+                    "rpt_chg_short":    (shrt - int(prev_rpt.get(f"{cat}_short", shrt))) if prev_rpt is not None else chg_shrt,
                     "pctiles":          pctiles,
                     "historical":       hist,
                 }
@@ -565,6 +581,19 @@ def main():
     df = df.drop_duplicates(["commodity", "crop_type", "date"], keep="last")
     df = df.sort_values(["commodity", "crop_type", "date"]).reset_index(drop=True)
 
+    # Every report since the twice-weekly start is kept in its own file; the master keeps the newest per week.
+    every = df[df["date"] >= "2026-12-01"]
+    if SEMI_PATH.exists():
+        every = pd.concat([pd.read_csv(SEMI_PATH, low_memory=False), every], ignore_index=True)
+        for col in every.columns:
+            if col not in meta_cols:
+                every[col] = pd.to_numeric(every[col], errors="coerce")
+    every = (every.drop_duplicates(["commodity", "crop_type", "date"], keep="last")
+                  .sort_values(["commodity", "crop_type", "date"]).reset_index(drop=True))
+    every.to_csv(SEMI_PATH, index=False)
+    print(f"Saved: {SEMI_PATH.name} ({len(every):,} rows, every report since Dec 2026)")
+    df = cot_schedule.last_per_week(df, "date", ["commodity", "crop_type"])
+
     if not SKIP_FRESH_CHECK:
         is_valid, latest_date, msg = validate_fresh_data(df, get_expected_report_date())
         print(f"\n[Validator] {msg}")
@@ -579,7 +608,7 @@ def main():
 
     save_cotton_extract(df)
 
-    summary = build_summary(df)
+    summary = build_summary(df, every)
     summary["not_reported"] = NOT_REPORTED
     with open(JSON_PATH, "w") as f:
         json.dump(summary, f, separators=(",", ":"))

@@ -176,7 +176,7 @@ function loadAiData(){
     })
     .catch(function(err){
       window._cotData=null;
-      status.innerHTML='ℹ️ '+err.message+' — Run the <strong>Weekly COT Data Update</strong> GitHub Action once to generate data/latest_summary.json. Until then AI uses live chart data — load a commodity in the COT tab first.';
+      status.innerHTML='ℹ️ '+err.message+' — Run the <strong>COT Data Update</strong> GitHub Action once to generate data/latest_summary.json. Until then AI uses live chart data — load a commodity in the COT tab first.';
       status.style.background='rgba(231,76,60,0.15)';status.style.color='#ffcdd2';
     });
 }

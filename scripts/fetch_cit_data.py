@@ -11,7 +11,8 @@ sovereign commodity mandates). Their positions move in three ways:
   3. slow drift with price (fixed notional means contracts fall as price rises).
 
 Output:
-  data/cit_master.csv — one row per market per week:
+  data/cit_master.csv — one row per market per week (newest report of the week;
+    the CFTC publishes twice a week from Dec 2026):
     index traders (CIT) long/short/net, traders, % of OI, and the rest of the
     report split ex-CIT (non-commercial, commercial, non-reportable).
 
@@ -25,6 +26,10 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cot_schedule  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "cit_master.csv"
@@ -133,6 +138,8 @@ def main():
         df = pd.concat([old, df], ignore_index=True)
     df = (df.drop_duplicates(["date", "commodity"], keep="last")
             .sort_values(["commodity", "date"]).reset_index(drop=True))
+    # one reading per week (newest report of each Mon-Sun week) once the CFTC publishes twice a week (Dec 2026)
+    df = cot_schedule.last_per_week(df, "date", ["commodity"])
     # weekly flows (contracts and points of OI) per market
     g = df.groupby("commodity", sort=False)
     df["cit_net_chg_1w"] = g["cit_net"].diff()

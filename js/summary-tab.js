@@ -230,7 +230,7 @@ function renderIdeas() {
   var sec = document.getElementById('ideasSec'); if (!sec || !_snap || !_deskA) return;
   var hasPx = (_snap.commodities || []).some(function (c) { return c.px; });
   if (!hasPx) {
-    document.getElementById('ideasSub').textContent = 'Price data not loaded yet — it is downloaded by the Weekly COT Data Update workflow.';
+    document.getElementById('ideasSub').textContent = 'Price data not loaded yet — it is downloaded by the COT Data Update workflow.';
     return;
   }
   var I = _ideas = COTInsights.ideas(_snap, _deskA), P = COTInsights.pctf, X = COTInsights.pxf;
