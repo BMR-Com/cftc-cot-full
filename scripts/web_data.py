@@ -155,6 +155,7 @@ SEASONAL_CURVE = {"NG", "LC", "LH"}   # Fama-French: carry unreliable on seasona
 
 
 CIT_CSV = DATA_DIR / "cit_master.csv"
+CIT_RPT_CSV = DATA_DIR / "cit_reports_semiweekly.csv"   # every CIT report since Dec 2026 (twice weekly)
 # Dollars per 1.00 of quoted price, per contract (front-month quote units from Yahoo):
 # grains ¢/bu x 5,000 bu; meal $/st x 100; oil ¢/lb x 60,000; cotton ¢/lb x 50,000;
 # sugar ¢/lb x 112,000; coffee ¢/lb x 37,500; cocoa $/t x 10; cattle/hogs ¢/lb x 40,000 (feeder 50,000)
@@ -175,6 +176,28 @@ def load_cit():
     c["date"] = pd.to_datetime(c["date"]).dt.strftime("%Y-%m-%d")
     return {t: g.drop_duplicates("date", keep="last").set_index("date").sort_index()
             for t, g in c.groupby("ticker")}
+
+
+def load_cit_reports():
+    """Every CIT report since Dec 2026, by ticker (empty dict if missing)."""
+    if not CIT_RPT_CSV.exists():
+        return {}
+    c = pd.read_csv(CIT_RPT_CSV, dtype={"date": str})
+    c["date"] = pd.to_datetime(c["date"]).dt.strftime("%Y-%m-%d")
+    return {t: g.drop_duplicates("date", keep="last").set_index("date").sort_index() for t, g in c.groupby("ticker")}
+
+
+def cit_since_report(rpt, ticker, last_date):
+    """Index net change since the previous CIT report (twice weekly from Dec 2026); None before then."""
+    g = rpt.get(ticker)
+    if g is None or last_date not in g.index:
+        return None
+    prev = g[g.index < last_date]
+    if prev.empty:
+        return None
+    a, b = g.loc[last_date], prev.iloc[-1]
+    return {"prev_date": prev.index[-1], "dN": _num(float(a["cit_net"]) - float(b["cit_net"])),
+            "dL": _num(float(a["cit_long"]) - float(b["cit_long"])), "dS": _num(float(a["cit_short"]) - float(b["cit_short"]))}
 
 
 def front_close_on(prices, ticker, dates):
@@ -332,7 +355,8 @@ def cit_aggregate(cit, rd, snaps):
                      "dnp4": npc[-1] - npc[-5], "dnp13": npc[-1] - npc[-14],
                      "Lusd": m.get("Lusd"), "Susd": m.get("Susd"), "Nusd": m.get("Nusd"),
                      "dNusd": m.get("dNusd"), "dN4usd": m.get("dN4usd"),
-                     "mmN": mm.get("N"), "mmdN": mm.get("dN"), "mmNusd": mm.get("Nusd"), "mmdNusd": mm.get("dNusd")})
+                     "mmN": mm.get("N"), "mmdN": mm.get("dN"), "mmNusd": mm.get("Nusd"), "mmdNusd": mm.get("dNusd"),
+                     "dNrpt": (m.get("rpt") or {}).get("dN"), "prev_rpt": (m.get("rpt") or {}).get("prev_date")})
     if not rows:
         return None
     r = pd.DataFrame(rows)
@@ -345,6 +369,7 @@ def cit_aggregate(cit, rd, snaps):
     def tot(df):
         o = {k: _num(df[k].sum(min_count=1)) for k in usd_cols}
         o.update({k: _num(df[k].sum()) for k in ["N", "dN", "dN4", "mmN", "mmdN"]})
+        o["dNrpt"] = _num(df["dNrpt"].sum(min_count=1)) if "dNrpt" in df else None
         o["dnp4"] = _num(df.dnp4.mean(), 2); o["dnp13"] = _num(df.dnp13.mean(), 2); o["n"] = len(df)
         o["adding4"] = int((df.dN4 > 0).sum())
         return o
@@ -352,6 +377,7 @@ def cit_aggregate(cit, rd, snaps):
     last = max(g.index[-1] for g in cit.values()); ld = pd.to_datetime(last)
     return {
         "date": last, "n": len(r),
+        "prev_report": (r["prev_rpt"].dropna().max() if r["prev_rpt"].notna().any() else None),
         "adding4": int((r.dN4 > 0).sum()), "adding13": int((r.dN13 > 0).sum()),
         "avg_dnp4": _num(r.dnp4.mean(), 2), "avg_dnp13": _num(r.dnp13.mean(), 2),
         "rebal": bool(ld.month == 1 and ld.day <= 20),
@@ -477,6 +503,7 @@ def build(df, bcom_meta=None):
     snapshot = {"report_date": report_date, "generated": now, "commodities": []}
     prices, prep, fronts = load_prices()
     cit = load_cit()
+    cit_rpt = load_cit_reports()
     latest_px = max((g.dropna(subset=["close"]).index[-1] for g in prices.values() if len(g.dropna(subset=["close"]))), default=rd)
     heat = {"dates": None, "rows": []}
     mm_rows = []
@@ -539,6 +566,9 @@ def build(df, bcom_meta=None):
                           "px": [_num(x, 4) for x in cpa], "mult": mult}
             mmg = (cd[cd["crop_type"] == "all"].drop_duplicates("date", keep="last").set_index("date").sort_index())
             snap["cit"] = cit_metrics(cg, cpx, mult, mmg)
+            rp = cit_since_report(cit_rpt, ticker, cg.index[-1])
+            if rp:
+                snap["cit"]["rpt"] = rp
             cit_snaps[ticker] = snap["cit"]
         for ct in crop_types:
             g = (cd[cd["crop_type"] == ct].drop_duplicates("date", keep="last")

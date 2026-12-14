@@ -91,7 +91,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/bcom_cot_master.csv data/cot_reports_semiweekly.csv data/latest_summary.json data/cotton_cot.csv data/web data/prices data/cit_master.csv
+          git add data/bcom_cot_master.csv data/cot_reports_semiweekly.csv data/cit_reports_semiweekly.csv data/latest_summary.json data/cotton_cot.csv data/web data/prices data/cit_master.csv
           if git diff --staged --quiet; then
             echo "No changes detected — CFTC may not have released new data yet."
           else
@@ -111,5 +111,6 @@ jobs:
             data/latest_summary.json
             data/cit_master.csv
             data/cot_reports_semiweekly.csv
+            data/cit_reports_semiweekly.csv
             data/web
           retention-days: 90

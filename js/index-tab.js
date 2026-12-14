@@ -13,12 +13,12 @@ function initIndexTab() {
   COTStore.snapshot().then(function (snap) {
     ixSnap = snap;
     var a = snap.cit_agg;
-    if (!a) { document.getElementById('ixNote').textContent = 'Index-trader data is not available yet. It is added by the weekly update.'; return; }
+    if (!a) { document.getElementById('ixNote').textContent = 'Index-trader data is not available yet. It is added by the COT data update (Wednesdays and Fridays).'; return; }
     var T = a.total;
     document.getElementById('ixDate').innerHTML = 'Report of ' + a.date + (a.rebal ? ' &nbsp;<span class="ix-rb">January reweight window</span>' : '');
     var kp = [
       { k: 'Index net exposure', v: ixUsd(T.Nusd), m: 'long ' + ixUsd(T.Lusd) + ' · short ' + ixUsd(T.Susd) },
-      { k: 'Index flow, week', v: ixUsd(T.dNusd, true), m: ixSK(T.dN) + ' lots' },
+      { k: 'Index flow, week', v: ixUsd(T.dNusd, true), m: ixSK(T.dN) + ' lots' + (a.prev_report && T.dNrpt != null ? ' · since ' + a.prev_report + ' report ' + ixSK(T.dNrpt) + ' lots' : '') },
       { k: 'Managed money flow, week', v: ixUsd(T.mmdNusd, true), m: ixSK(T.mmdN) + ' lots · net ' + ixUsd(T.mmNusd) },
       { k: 'Index flow, 4 weeks', v: ixUsd(T.dN4usd, true), m: ixSK(T.dN4) + ' lots' },
       { k: 'Markets adding (4w)', v: a.adding4 + ' / ' + a.n, m: 'breadth ' + (a.breadth4_pct != null ? COTInsights.ord(a.breadth4_pct) + ' pct of history' : '–') }

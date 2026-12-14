@@ -33,6 +33,9 @@ import cot_schedule  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "cit_master.csv"
+# Every CIT report since the CFTC went twice weekly (Dec 2026: Monday and Wednesday positions); the master keeps
+# the newest report per week so weekly flows and 52/156-week windows stay comparable with the 2006+ history.
+SEMI = ROOT / "data" / "cit_reports_semiweekly.csv"
 ENDPOINT = "https://publicreporting.cftc.gov/resource/4zgm-a668.json"
 API_LIMIT = 10000
 DELAY = 1.2
@@ -136,8 +139,17 @@ def main():
     df = pd.DataFrame(new)
     if old is not None:
         df = pd.concat([old, df], ignore_index=True)
+    df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
     df = (df.drop_duplicates(["date", "commodity"], keep="last")
             .sort_values(["commodity", "date"]).reset_index(drop=True))
+    every = df[df["date"] >= "2026-12-01"]
+    if SEMI.exists():
+        every = pd.concat([pd.read_csv(SEMI, dtype={"date": str}), every], ignore_index=True)
+    every = (every.drop_duplicates(["date", "commodity"], keep="last")
+                  .sort_values(["commodity", "date"]).reset_index(drop=True))
+    SEMI.parent.mkdir(exist_ok=True)
+    every.to_csv(SEMI, index=False)
+    print(f"Saved {SEMI.relative_to(ROOT)}: {len(every)} rows (every report since Dec 2026)")
     # one reading per week (newest report of each Mon-Sun week) once the CFTC publishes twice a week (Dec 2026)
     df = cot_schedule.last_per_week(df, "date", ["commodity"])
     # weekly flows (contracts and points of OI) per market
